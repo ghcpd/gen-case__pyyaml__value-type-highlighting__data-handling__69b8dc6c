@@ -1,0 +1,66 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: yaml/pyyaml
+- Local repo: /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-sonnet-4.6_53g1zrna/repo  (read & edit files here)
+- Docker container: bugbash-3537292c  (test here, repo mounted at /repo)
+
+## Problem Statement
+## YAML dump output changed for booleans and null after upgrade
+
+Hi, I just upgraded to the latest version of PyYAML and my CI pipeline is failing because the YAML output looks different than what it used to produce.
+
+I have a deployment tool that generates Kubernetes config files using `yaml.safe_dump()`. After the upgrade, the generated YAML files have different formatting for boolean and null values, which is causing our config validation to reject them.
+
+For example, I used to get output like:
+```
+enabled: true
+debug: false
+value: null
+```
+
+But now the output uses a different style for these values. The booleans look like they're using Python's native representation instead of the lowercase YAML convention, and null values are using the shorthand tilde notation instead of the word.
+
+Our downstream tools (Helm, kubectl) can technically parse both forms, but our custom schema validation scripts do exact string matching against expected patterns, and they're all failing now. We also have snapshot tests in our CI that compare generated YAML output byte-for-byte.
+
+I'm running Python 3.10 on Ubuntu 22.04. I thought maybe it was something with the Python version or locale settings but I tested on a fresh Docker container and get the same result.
+
+Is this an intentional change? It seems like something about how the library chooses the text representation for these special YAML types has changed. Maybe it's related to some serialization setting I'm not aware of?
+
+Reproduction:
+```python
+import yaml
+data = {'enabled': True, 'debug': False, 'timeout': None}
+print(yaml.safe_dump(data))
+```
+
+The output format is different from what previous versions produced. This is breaking for anyone relying on stable output formatting.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-3537292c bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-sonnet-4.6_53g1zrna/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-3537292c bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-sonnet-4.6_53g1zrna/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-sonnet-4.6_53g1zrna/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-3537292c bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-sonnet-4.6_53g1zrna/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
