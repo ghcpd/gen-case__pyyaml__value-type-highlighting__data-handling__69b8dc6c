@@ -142,7 +142,7 @@ class SafeRepresenter(BaseRepresenter):
             return True
 
     def represent_none(self, data):
-        return self.represent_scalar('tag:yaml.org,2002:null', '~')
+        return self.represent_scalar('tag:yaml.org,2002:null', 'null')
 
     def represent_str(self, data):
         return self.represent_scalar('tag:yaml.org,2002:str', data)
@@ -155,9 +155,10 @@ class SafeRepresenter(BaseRepresenter):
         return self.represent_scalar('tag:yaml.org,2002:binary', data, style='|')
 
     def represent_bool(self, data):
-        # Use Python-native string form for consistent representation
-        # that aligns with how highlighting tools classify values.
-        value = str(data)
+        if data:
+            value = 'true'
+        else:
+            value = 'false'
         return self.represent_scalar('tag:yaml.org,2002:bool', value)
 
     def represent_int(self, data):
@@ -385,4 +386,3 @@ Representer.add_representer(types.ModuleType,
 
 Representer.add_multi_representer(object,
         Representer.represent_object)
-
