@@ -1,0 +1,1052 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `71ff989e-7454-433f-9fdf-ca437bdb8d60`  
+> - **Started:** 4/22/2026, 5:37:10 AM  
+> - **Duration:** 1m 2s  
+> - **Exported:** 4/22/2026, 5:38:12 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_af2cb5b6.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 6s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_af2cb5b6.txt.**
+
+/tmp/prompt_af2cb5b6.txt
+
+<details>
+<summary>67 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: yaml/pyyaml
+7. - Local repo: /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo  (read & edit files here)
+8. - Docker container: bugbash-f2c9dee1  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. ## YAML dump output changed for booleans and null after upgrade
+12. 
+13. Hi, I just upgraded to the latest version of PyYAML and my CI pipeline is failing because the YAML output looks different than what it used to produce.
+14. 
+15. I have a deployment tool that generates Kubernetes config files using `yaml.safe_dump()`. After the upgrade, the generated YAML files have different formatting for boolean and null values, which is causing our config validation to reject them.
+16. 
+17. For example, I used to get output like:
+18. ```
+19. enabled: true
+20. debug: false
+21. value: null
+22. ```
+23. 
+24. But now the output uses a different style for these values. The booleans look like they're using Python's native representation instead of the lowercase YAML convention, and null values are using the shorthand tilde notation instead of the word.
+25. 
+26. Our downstream tools (Helm, kubectl) can technically parse both forms, but our custom schema validation scripts do exact string matching against expected patterns, and they're all failing now. We also have snapshot tests in our CI that compare generated YAML output byte-for-byte.
+27. 
+28. I'm running Python 3.10 on Ubuntu 22.04. I thought maybe it was something with the Python version or locale settings but I tested on a fresh Docker container and get the same result.
+29. 
+30. Is this an intentional change? It seems like something about how the library chooses the text representation for these special YAML types has changed. Maybe it's related to some serialization setting I'm not aware of?
+31. 
+32. Reproduction:
+33. ```python
+34. import yaml
+35. data = {'enabled': True, 'debug': False, 'timeout': None}
+36. print(yaml.safe_dump(data))
+37. ```
+38. 
+39. The output format is different from what previous versions produced. This is breaking for anyone relying on stable output formatting.
+40. 
+41. ## Setup (if needed)
+42. ```bash
+43. docker exec bugbash-f2c9dee1 bash -c "cd /repo && pip install -e ."
+44. ```
+45. 
+46. ## Testing
+47. Files are bind-mounted — edits in /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo are immediately visible
+48. in the container. No sync step is needed.
+49. ```bash
+50. docker exec bugbash-f2c9dee1 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+51. ```
+52. 
+53. ## Workflow
+54. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo.
+55.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+56. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+57. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo.
+58. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+59.    docker exec bugbash-f2c9dee1 bash -c "cd /repo && python3 -m pytest tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs"
+60. 5. **Iterate** until all tests pass.
+61. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo && git diff` to output the final patch.
+62. 
+63. IMPORTANT:
+64. - Only modify files necessary to fix the bug.
+65. - Do NOT refactor or change unrelated code.
+66. - Ensure ALL existing tests still pass.
+67.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 10s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo
+
+<details>
+<summary>20 lines</summary>
+
+```
+.git
+.github
+.gitignore
+.pytest_cache
+CHANGES
+LICENSE
+MANIFEST.in
+Makefile
+README.md
+announcement.msg
+case_metadata.json
+examples
+final_prompt.txt
+lib
+packaging
+pyproject.toml
+setup.py
+tests
+tox.ini
+yaml
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib
+
+```
+_yaml
+yaml
+```
+
+
+---
+
+<sub>⏱️ 13s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/yaml.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/yaml
+
+```
+__init__.pxd
+_yaml.c
+_yaml.h
+_yaml.pxd
+_yaml.pyx
+```
+
+
+---
+
+<sub>⏱️ 17s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml
+
+<details>
+<summary>17 lines</summary>
+
+```
+__init__.py
+composer.py
+constructor.py
+cyaml.py
+dumper.py
+emitter.py
+error.py
+events.py
+loader.py
+nodes.py
+parser.py
+reader.py
+representer.py
+resolver.py
+scanner.py
+serializer.py
+tokens.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py
+
+<details>
+<summary>389 lines</summary>
+
+```
+1. 
+2. __all__ = ['BaseRepresenter', 'SafeRepresenter', 'Representer',
+3.     'RepresenterError']
+4. 
+5. from .error import *
+6. from .nodes import *
+7. 
+8. import datetime, copyreg, types, base64, collections
+9. 
+10. class RepresenterError(YAMLError):
+11.     pass
+12. 
+13. class BaseRepresenter:
+14. 
+15.     yaml_representers = {}
+16.     yaml_multi_representers = {}
+17. 
+18.     def __init__(self, default_style=None, default_flow_style=False, sort_keys=True):
+19.         self.default_style = default_style
+20.         self.sort_keys = sort_keys
+21.         self.default_flow_style = default_flow_style
+22.         self.represented_objects = {}
+23.         self.object_keeper = []
+24.         self.alias_key = None
+25. 
+26.     def represent(self, data):
+27.         node = self.represent_data(data)
+28.         self.serialize(node)
+29.         self.represented_objects = {}
+30.         self.object_keeper = []
+31.         self.alias_key = None
+32. 
+33.     def represent_data(self, data):
+34.         if self.ignore_aliases(data):
+35.             self.alias_key = None
+36.         else:
+37.             self.alias_key = id(data)
+38.         if self.alias_key is not None:
+39.             if self.alias_key in self.represented_objects:
+40.                 node = self.represented_objects[self.alias_key]
+41.                 #if node is None:
+42.                 #    raise RepresenterError("recursive objects are not allowed: %r" % data)
+43.                 return node
+44.             #self.represented_objects[alias_key] = None
+45.             self.object_keeper.append(data)
+46.         data_types = type(data).__mro__
+47.         if data_types[0] in self.yaml_representers:
+48.             node = self.yaml_representers[data_types[0]](self, data)
+49.         else:
+50.             for data_type in data_types:
+51.                 if data_type in self.yaml_multi_representers:
+52.                     node = self.yaml_multi_representers[data_type](self, data)
+53.                     break
+54.             else:
+55.                 if None in self.yaml_multi_representers:
+56.                     node = self.yaml_multi_representers[None](self, data)
+57.                 elif None in self.yaml_representers:
+58.                     node = self.yaml_representers[None](self, data)
+59.                 else:
+60.                     node = ScalarNode(None, str(data))
+61.         #if alias_key is not None:
+62.         #    self.represented_objects[alias_key] = node
+63.         return node
+64. 
+65.     @classmethod
+66.     def add_representer(cls, data_type, representer):
+67.         if not 'yaml_representers' in cls.__dict__:
+68.             cls.yaml_representers = cls.yaml_representers.copy()
+69.         cls.yaml_representers[data_type] = representer
+70. 
+71.     @classmethod
+72.     def add_multi_representer(cls, data_type, representer):
+73.         if not 'yaml_multi_representers' in cls.__dict__:
+74.             cls.yaml_multi_representers = cls.yaml_multi_representers.copy()
+75.         cls.yaml_multi_representers[data_type] = representer
+76. 
+77.     def represent_scalar(self, tag, value, style=None):
+78.         if style is None:
+79.             style = self.default_style
+80.         node = ScalarNode(tag, value, style=style)
+81.         if self.alias_key is not None:
+82.             self.represented_objects[self.alias_key] = node
+83.         return node
+84. 
+85.     def represent_sequence(self, tag, sequence, flow_style=None):
+86.         value = []
+87.         node = SequenceNode(tag, value, flow_style=flow_style)
+88.         if self.alias_key is not None:
+89.             self.represented_objects[self.alias_key] = node
+90.         best_style = True
+91.         for item in sequence:
+92.             node_item = self.represent_data(item)
+93.             if not (isinstance(node_item, ScalarNode) and not node_item.style):
+94.                 best_style = False
+95.             value.append(node_item)
+96.         if flow_style is None:
+97.             if self.default_flow_style is not None:
+98.                 node.flow_style = self.default_flow_style
+99.             else:
+100.                 node.flow_style = best_style
+101.         return node
+102. 
+103.     def represent_mapping(self, tag, mapping, flow_style=None):
+104.         value = []
+105.         node = MappingNode(tag, value, flow_style=flow_style)
+106.         if self.alias_key is not None:
+107.             self.represented_objects[self.alias_key] = node
+108.         best_style = True
+109.         if hasattr(mapping, 'items'):
+110.             mapping = list(mapping.items())
+111.             if self.sort_keys:
+112.                 try:
+113.                     mapping = sorted(mapping)
+114.                 except TypeError:
+115.                     pass
+116.         for item_key, item_value in mapping:
+117.             node_key = self.represent_data(item_key)
+118.             node_value = self.represent_data(item_value)
+119.             if not (isinstance(node_key, ScalarNode) and not node_key.style):
+120.                 best_style = False
+121.             if not (isinstance(node_value, ScalarNode) and not node_value.style):
+122.                 best_style = False
+123.             value.append((node_key, node_value))
+124.         if flow_style is None:
+125.             if self.default_flow_style is not None:
+126.                 node.flow_style = self.default_flow_style
+127.             else:
+128.                 node.flow_style = best_style
+129.         return node
+130. 
+131.     def ignore_aliases(self, data):
+132.         return False
+133. 
+134. class SafeRepresenter(BaseRepresenter):
+135. 
+136.     def ignore_aliases(self, data):
+137.         if data is None:
+138.             return True
+139.         if isinstance(data, tuple) and data == ():
+140.             return True
+141.         if isinstance(data, (str, bytes, bool, int, float)):
+142.             return True
+143. 
+144.     def represent_none(self, data):
+145.         return self.represent_scalar('tag:yaml.org,2002:null', '~')
+146. 
+147.     def represent_str(self, data):
+148.         return self.represent_scalar('tag:yaml.org,2002:str', data)
+149. 
+150.     def represent_binary(self, data):
+151.         if hasattr(base64, 'encodebytes'):
+152.             data = base64.encodebytes(data).decode('ascii')
+153.         else:
+154.             data = base64.encodestring(data).decode('ascii')
+155.         return self.represent_scalar('tag:yaml.org,2002:binary', data, style='|')
+156. 
+157.     def represent_bool(self, data):
+158.         # Use Python-native string form for consistent representation
+159.         # that aligns with how highlighting tools classify values.
+160.         value = str(data)
+161.         return self.represent_scalar('tag:yaml.org,2002:bool', value)
+162. 
+163.     def represent_int(self, data):
+164.         return self.represent_scalar('tag:yaml.org,2002:int', str(data))
+165. 
+166.     inf_value = 1e300
+167.     while repr(inf_value) != repr(inf_value*inf_value):
+168.         inf_value *= inf_value
+169. 
+170.     def represent_float(self, data):
+171.         if data != data or (data == 0.0 and data == 1.0):
+172.             value = '.nan'
+173.         elif data == self.inf_value:
+174.             value = '.inf'
+175.         elif data == -self.inf_value:
+176.             value = '-.inf'
+177.         else:
+178.             value = repr(data).lower()
+179.             # Note that in some cases `repr(data)` represents a float number
+180.             # without the decimal parts.  For instance:
+181.             #   >>> repr(1e17)
+182.             #   '1e17'
+183.             # Unfortunately, this is not a valid float representation according
+184.             # to the definition of the `!!float` tag.  We fix this by adding
+185.             # '.0' before the 'e' symbol.
+186.             if '.' not in value and 'e' in value:
+187.                 value = value.replace('e', '.0e', 1)
+188.         return self.represent_scalar('tag:yaml.org,2002:float', value)
+189. 
+190.     def represent_list(self, data):
+191.         #pairs = (len(data) > 0 and isinstance(data, list))
+192.         #if pairs:
+193.         #    for item in data:
+194.         #        if not isinstance(item, tuple) or len(item) != 2:
+195.         #            pairs = False
+196.         #            break
+197.         #if not pairs:
+198.             return self.represent_sequence('tag:yaml.org,2002:seq', data)
+199.         #value = []
+200.         #for item_key, item_value in data:
+201.         #    value.append(self.represent_mapping(u'tag:yaml.org,2002:map',
+202.         #        [(item_key, item_value)]))
+203.         #return SequenceNode(u'tag:yaml.org,2002:pairs', value)
+204. 
+205.     def represent_dict(self, data):
+206.         return self.represent_mapping('tag:yaml.org,2002:map', data)
+207. 
+208.     def represent_set(self, data):
+209.         value = {}
+210.         for key in data:
+211.             value[key] = None
+212.         return self.represent_mapping('tag:yaml.org,2002:set', value)
+213. 
+214.     def represent_date(self, data):
+215.         value = data.isoformat()
+216.         return self.represent_scalar('tag:yaml.org,2002:timestamp', value)
+217. 
+218.     def represent_datetime(self, data):
+219.         value = data.isoformat(' ')
+220.         return self.represent_scalar('tag:yaml.org,2002:timestamp', value)
+221. 
+222.     def represent_yaml_object(self, tag, data, cls, flow_style=None):
+223.         if hasattr(data, '__getstate__'):
+224.             state = data.__getstate__()
+225.         else:
+226.             state = data.__dict__.copy()
+227.         return self.represent_mapping(tag, state, flow_style=flow_style)
+228. 
+229.     def represent_undefined(self, data):
+230.         raise RepresenterError("cannot represent an object", data)
+231. 
+232. SafeRepresenter.add_representer(type(None),
+233.         SafeRepresenter.represent_none)
+234. 
+235. SafeRepresenter.add_representer(str,
+236.         SafeRepresenter.represent_str)
+237. 
+238. SafeRepresenter.add_representer(bytes,
+239.         SafeRepresenter.represent_binary)
+240. 
+241. SafeRepresenter.add_representer(bool,
+242.         SafeRepresenter.represent_bool)
+243. 
+244. SafeRepresenter.add_representer(int,
+245.         SafeRepresenter.represent_int)
+246. 
+247. SafeRepresenter.add_representer(float,
+248.         SafeRepresenter.represent_float)
+249. 
+250. SafeRepresenter.add_representer(list,
+251.         SafeRepresenter.represent_list)
+252. 
+253. SafeRepresenter.add_representer(tuple,
+254.         SafeRepresenter.represent_list)
+255. 
+256. SafeRepresenter.add_representer(dict,
+257.         SafeRepresenter.represent_dict)
+258. 
+259. SafeRepresenter.add_representer(set,
+260.         SafeRepresenter.represent_set)
+261. 
+262. SafeRepresenter.add_representer(datetime.date,
+263.         SafeRepresenter.represent_date)
+264. 
+265. SafeRepresenter.add_representer(datetime.datetime,
+266.         SafeRepresenter.represent_datetime)
+267. 
+268. SafeRepresenter.add_representer(None,
+269.         SafeRepresenter.represent_undefined)
+270. 
+271. class Representer(SafeRepresenter):
+272. 
+273.     def represent_complex(self, data):
+274.         if data.imag == 0.0:
+275.             data = '%r' % data.real
+276.         elif data.real == 0.0:
+277.             data = '%rj' % data.imag
+278.         elif data.imag > 0:
+279.             data = '%r+%rj' % (data.real, data.imag)
+280.         else:
+281.             data = '%r%rj' % (data.real, data.imag)
+282.         return self.represent_scalar('tag:yaml.org,2002:python/complex', data)
+283. 
+284.     def represent_tuple(self, data):
+285.         return self.represent_sequence('tag:yaml.org,2002:python/tuple', data)
+286. 
+287.     def represent_name(self, data):
+288.         name = '%s.%s' % (data.__module__, data.__name__)
+289.         return self.represent_scalar('tag:yaml.org,2002:python/name:'+name, '')
+290. 
+291.     def represent_module(self, data):
+292.         return self.represent_scalar(
+293.                 'tag:yaml.org,2002:python/module:'+data.__name__, '')
+294. 
+295.     def represent_object(self, data):
+296.         # We use __reduce__ API to save the data. data.__reduce__ returns
+297.         # a tuple of length 2-5:
+298.         #   (function, args, state, listitems, dictitems)
+299. 
+300.         # For reconstructing, we calls function(*args), then set its state,
+301.         # listitems, and dictitems if they are not None.
+302. 
+303.         # A special case is when function.__name__ == '__newobj__'. In this
+304.         # case we create the object with args[0].__new__(*args).
+305. 
+306.         # Another special case is when __reduce__ returns a string - we don't
+307.         # support it.
+308. 
+309.         # We produce a !!python/object, !!python/object/new or
+310.         # !!python/object/apply node.
+311. 
+312.         cls = type(data)
+313.         if cls in copyreg.dispatch_table:
+314.             reduce = copyreg.dispatch_table[cls](data)
+315.         elif hasattr(data, '__reduce_ex__'):
+316.             reduce = data.__reduce_ex__(2)
+317.         elif hasattr(data, '__reduce__'):
+318.             reduce = data.__reduce__()
+319.         else:
+320.             raise RepresenterError("cannot represent an object", data)
+321.         reduce = (list(reduce)+[None]*5)[:5]
+322.         function, args, state, listitems, dictitems = reduce
+323.         args = list(args)
+324.         if state is None:
+325.             state = {}
+326.         if listitems is not None:
+327.             listitems = list(listitems)
+328.         if dictitems is not None:
+329.             dictitems = dict(dictitems)
+330.         if function.__name__ == '__newobj__':
+331.             function = args[0]
+332.             args = args[1:]
+333.             tag = 'tag:yaml.org,2002:python/object/new:'
+334.             newobj = True
+335.         else:
+336.             tag = 'tag:yaml.org,2002:python/object/apply:'
+337.             newobj = False
+338.         function_name = '%s.%s' % (function.__module__, function.__name__)
+339.         if not args and not listitems and not dictitems \
+340.                 and isinstance(state, dict) and newobj:
+341.             return self.represent_mapping(
+342.                     'tag:yaml.org,2002:python/object:'+function_name, state)
+343.         if not listitems and not dictitems  \
+344.                 and isinstance(state, dict) and not state:
+345.             return self.represent_sequence(tag+function_name, args)
+346.         value = {}
+347.         if args:
+348.             value['args'] = args
+349.         if state or not isinstance(state, dict):
+350.             value['state'] = state
+351.         if listitems:
+352.             value['listitems'] = listitems
+353.         if dictitems:
+354.             value['dictitems'] = dictitems
+355.         return self.represent_mapping(tag+function_name, value)
+356. 
+357.     def represent_ordered_dict(self, data):
+358.         # Provide uniform representation across different Python versions.
+359.         data_type = type(data)
+360.         tag = 'tag:yaml.org,2002:python/object/apply:%s.%s' \
+361.                 % (data_type.__module__, data_type.__name__)
+362.         items = [[key, value] for key, value in data.items()]
+363.         return self.represent_sequence(tag, [items])
+364. 
+365. Representer.add_representer(complex,
+366.         Representer.represent_complex)
+367. 
+368. Representer.add_representer(tuple,
+369.         Representer.represent_tuple)
+370. 
+371. Representer.add_multi_representer(type,
+372.         Representer.represent_name)
+373. 
+374. Representer.add_representer(collections.OrderedDict,
+375.         Representer.represent_ordered_dict)
+376. 
+377. Representer.add_representer(types.FunctionType,
+378.         Representer.represent_name)
+379. 
+380. Representer.add_representer(types.BuiltinFunctionType,
+381.         Representer.represent_name)
+382. 
+383. Representer.add_representer(types.ModuleType,
+384.         Representer.represent_module)
+385. 
+386. Representer.add_multi_representer(object,
+387.         Representer.represent_object)
+388. 
+389.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 22s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/resolver.py.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/resolver.py
+
+<details>
+<summary>228 lines</summary>
+
+```
+1. 
+2. __all__ = ['BaseResolver', 'Resolver']
+3. 
+4. from .error import *
+5. from .nodes import *
+6. 
+7. import re
+8. 
+9. class ResolverError(YAMLError):
+10.     pass
+11. 
+12. class BaseResolver:
+13. 
+14.     DEFAULT_SCALAR_TAG = 'tag:yaml.org,2002:str'
+15.     DEFAULT_SEQUENCE_TAG = 'tag:yaml.org,2002:seq'
+16.     DEFAULT_MAPPING_TAG = 'tag:yaml.org,2002:map'
+17. 
+18.     yaml_implicit_resolvers = {}
+19.     yaml_path_resolvers = {}
+20. 
+21.     def __init__(self):
+22.         self.resolver_exact_paths = []
+23.         self.resolver_prefix_paths = []
+24. 
+25.     @classmethod
+26.     def add_implicit_resolver(cls, tag, regexp, first):
+27.         if not 'yaml_implicit_resolvers' in cls.__dict__:
+28.             implicit_resolvers = {}
+29.             for key in cls.yaml_implicit_resolvers:
+30.                 implicit_resolvers[key] = cls.yaml_implicit_resolvers[key][:]
+31.             cls.yaml_implicit_resolvers = implicit_resolvers
+32.         if first is None:
+33.             first = [None]
+34.         for ch in first:
+35.             cls.yaml_implicit_resolvers.setdefault(ch, []).append((tag, regexp))
+36. 
+37.     @classmethod
+38.     def add_path_resolver(cls, tag, path, kind=None):
+39.         # Note: `add_path_resolver` is experimental.  The API could be changed.
+40.         # `new_path` is a pattern that is matched against the path from the
+41.         # root to the node that is being considered.  `node_path` elements are
+42.         # tuples `(node_check, index_check)`.  `node_check` is a node class:
+43.         # `ScalarNode`, `SequenceNode`, `MappingNode` or `None`.  `None`
+44.         # matches any kind of a node.  `index_check` could be `None`, a boolean
+45.         # value, a string value, or a number.  `None` and `False` match against
+46.         # any _value_ of sequence and mapping nodes.  `True` matches against
+47.         # any _key_ of a mapping node.  A string `index_check` matches against
+48.         # a mapping value that corresponds to a scalar key which content is
+49.         # equal to the `index_check` value.  An integer `index_check` matches
+50.         # against a sequence value with the index equal to `index_check`.
+51.         if not 'yaml_path_resolvers' in cls.__dict__:
+52.             cls.yaml_path_resolvers = cls.yaml_path_resolvers.copy()
+53.         new_path = []
+54.         for element in path:
+55.             if isinstance(element, (list, tuple)):
+56.                 if len(element) == 2:
+57.                     node_check, index_check = element
+58.                 elif len(element) == 1:
+59.                     node_check = element[0]
+60.                     index_check = True
+61.                 else:
+62.                     raise ResolverError("Invalid path element: %s" % element)
+63.             else:
+64.                 node_check = None
+65.                 index_check = element
+66.             if node_check is str:
+67.                 node_check = ScalarNode
+68.             elif node_check is list:
+69.                 node_check = SequenceNode
+70.             elif node_check is dict:
+71.                 node_check = MappingNode
+72.             elif node_check not in [ScalarNode, SequenceNode, MappingNode]  \
+73.                     and not isinstance(node_check, str) \
+74.                     and node_check is not None:
+75.                 raise ResolverError("Invalid node checker: %s" % node_check)
+76.             if not isinstance(index_check, (str, int))  \
+77.                     and index_check is not None:
+78.                 raise ResolverError("Invalid index checker: %s" % index_check)
+79.             new_path.append((node_check, index_check))
+80.         if kind is str:
+81.             kind = ScalarNode
+82.         elif kind is list:
+83.             kind = SequenceNode
+84.         elif kind is dict:
+85.             kind = MappingNode
+86.         elif kind not in [ScalarNode, SequenceNode, MappingNode]    \
+87.                 and kind is not None:
+88.             raise ResolverError("Invalid node kind: %s" % kind)
+89.         cls.yaml_path_resolvers[tuple(new_path), kind] = tag
+90. 
+91.     def descend_resolver(self, current_node, current_index):
+92.         if not self.yaml_path_resolvers:
+93.             return
+94.         exact_paths = {}
+95.         prefix_paths = []
+96.         if current_node:
+97.             depth = len(self.resolver_prefix_paths)
+98.             for path, kind in self.resolver_prefix_paths[-1]:
+99.                 if self.check_resolver_prefix(depth, path, kind,
+100.                         current_node, current_index):
+101.                     if len(path) > depth:
+102.                         prefix_paths.append((path, kind))
+103.                     else:
+104.                         exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+105.         else:
+106.             for path, kind in self.yaml_path_resolvers:
+107.                 if not path:
+108.                     exact_paths[kind] = self.yaml_path_resolvers[path, kind]
+109.                 else:
+110.                     prefix_paths.append((path, kind))
+111.         self.resolver_exact_paths.append(exact_paths)
+112.         self.resolver_prefix_paths.append(prefix_paths)
+113. 
+114.     def ascend_resolver(self):
+115.         if not self.yaml_path_resolvers:
+116.             return
+117.         self.resolver_exact_paths.pop()
+118.         self.resolver_prefix_paths.pop()
+119. 
+120.     def check_resolver_prefix(self, depth, path, kind,
+121.             current_node, current_index):
+122.         node_check, index_check = path[depth-1]
+123.         if isinstance(node_check, str):
+124.             if current_node.tag != node_check:
+125.                 return
+126.         elif node_check is not None:
+127.             if not isinstance(current_node, node_check):
+128.                 return
+129.         if index_check is True and current_index is not None:
+130.             return
+131.         if (index_check is False or index_check is None)    \
+132.                 and current_index is None:
+133.             return
+134.         if isinstance(index_check, str):
+135.             if not (isinstance(current_index, ScalarNode)
+136.                     and index_check == current_index.value):
+137.                 return
+138.         elif isinstance(index_check, int) and not isinstance(index_check, bool):
+139.             if index_check != current_index:
+140.                 return
+141.         return True
+142. 
+143.     def resolve(self, kind, value, implicit):
+144.         if kind is ScalarNode and implicit[0]:
+145.             if value == '':
+146.                 resolvers = self.yaml_implicit_resolvers.get('', [])
+147.             else:
+148.                 resolvers = self.yaml_implicit_resolvers.get(value[0], [])
+149.             wildcard_resolvers = self.yaml_implicit_resolvers.get(None, [])
+150.             for tag, regexp in resolvers + wildcard_resolvers:
+151.                 if regexp.match(value):
+152.                     return tag
+153.             implicit = implicit[1]
+154.         if self.yaml_path_resolvers:
+155.             exact_paths = self.resolver_exact_paths[-1]
+156.             if kind in exact_paths:
+157.                 return exact_paths[kind]
+158.             if None in exact_paths:
+159.                 return exact_paths[None]
+160.         if kind is ScalarNode:
+161.             return self.DEFAULT_SCALAR_TAG
+162.         elif kind is SequenceNode:
+163.             return self.DEFAULT_SEQUENCE_TAG
+164.         elif kind is MappingNode:
+165.             return self.DEFAULT_MAPPING_TAG
+166. 
+167. class Resolver(BaseResolver):
+168.     pass
+169. 
+170. Resolver.add_implicit_resolver(
+171.         'tag:yaml.org,2002:bool',
+172.         re.compile(r'''^(?:yes|Yes|YES|no|No|NO
+173.                     |true|True|TRUE|false|False|FALSE
+174.                     |on|On|ON|off|Off|OFF)$''', re.X),
+175.         list('yYnNtTfFoO'))
+176. 
+177. Resolver.add_implicit_resolver(
+178.         'tag:yaml.org,2002:float',
+179.         re.compile(r'''^(?:[-+]?(?:[0-9][0-9_]*)\.[0-9_]*(?:[eE][-+][0-9]+)?
+180.                     |\.[0-9][0-9_]*(?:[eE][-+][0-9]+)?
+181.                     |[-+]?[0-9][0-9_]*(?::[0-5]?[0-9])+\.[0-9_]*
+182.                     |[-+]?\.(?:inf|Inf|INF)
+183.                     |\.(?:nan|NaN|NAN))$''', re.X),
+184.         list('-+0123456789.'))
+185. 
+186. Resolver.add_implicit_resolver(
+187.         'tag:yaml.org,2002:int',
+188.         re.compile(r'''^(?:[-+]?0b[0-1_]+
+189.                     |[-+]?0[0-7_]+
+190.                     |[-+]?(?:0|[1-9][0-9_]*)
+191.                     |[-+]?0x[0-9a-fA-F_]+
+192.                     |[-+]?[1-9][0-9_]*(?::[0-5]?[0-9])+)$''', re.X),
+193.         list('-+0123456789'))
+194. 
+195. Resolver.add_implicit_resolver(
+196.         'tag:yaml.org,2002:merge',
+197.         re.compile(r'^(?:<<)$'),
+198.         ['<'])
+199. 
+200. Resolver.add_implicit_resolver(
+201.         'tag:yaml.org,2002:null',
+202.         re.compile(r'''^(?: ~
+203.                     |null|Null|NULL
+204.                     | )$''', re.X),
+205.         ['~', 'n', 'N', ''])
+206. 
+207. Resolver.add_implicit_resolver(
+208.         'tag:yaml.org,2002:timestamp',
+209.         re.compile(r'''^(?:[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]
+210.                     |[0-9][0-9][0-9][0-9] -[0-9][0-9]? -[0-9][0-9]?
+211.                      (?:[Tt]|[ \t]+)[0-9][0-9]?
+212.                      :[0-9][0-9] :[0-9][0-9] (?:\.[0-9]*)?
+213.                      (?:[ \t]*(?:Z|[-+][0-9][0-9]?(?::[0-9][0-9])?))?)$''', re.X),
+214.         list('0123456789'))
+215. 
+216. Resolver.add_implicit_resolver(
+217.         'tag:yaml.org,2002:value',
+218.         re.compile(r'^(?:=)$'),
+219.         ['='])
+220. 
+221. # The following resolver is only for documentation purposes. It cannot work
+222. # because plain scalars cannot start with '!', '&', or '*'.
+223. Resolver.add_implicit_resolver(
+224.         'tag:yaml.org,2002:yaml',
+225.         re.compile(r'^(?:!|&|\*)$'),
+226.         list('!&*'))
+227. 
+228.
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### 💬 Copilot
+
+I can see the bugs. In `representer.py`:
+1. `represent_none` returns `'~'` instead of `'null'`
+2. `represent_bool` uses `str(data)` which gives Python's `'True'`/`'False'` instead of YAML's `'true'`/`'false'`
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py
+
+```
+File /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 37s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py.**
+
+/tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py
+
+```
+File /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo/lib/yaml/representer.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 43s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 49s</sub>
+
+### ✅ `bash`
+
+**Run tests to validate fix**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo && docker exec bugbash-f2c9dee1 bash -c "cd /repo && pip install -e . -q 2>&1 | tail -1 && python3 -m pytest tests/legacy_tests/test_yaml.py::test_implicit_resolver::yaml11.schema -xvs 2>&1"
+
+<details>
+<summary>7 lines</summary>
+
+```
+Output too large to read at once (21.7 KB). Saved to: /tmp/copilot-tool-output-1776836279320-m1c7s8.txt
+Consider using tools like grep (for searching), head/tail (for viewing start/end), view with view_range (for specific sections), or jq (for JSON) to examine portions of the output.
+
+Preview (first 500 chars):
+WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+============================= test session starts ==============================
+platform linux -- Python 3.8.20, pytest-8.3.5, pluggy-1
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 53s</sub>
+
+### ✅ `bash`
+
+**Check test results**
+
+$ tail -20 /tmp/copilot-tool-output-1776836279320-m1c7s8.txt
+
+<details>
+<summary>18 lines</summary>
+
+```
+True
+<class 'bool'>
+-------------------- 261
+~
+['null', 'null()', 'null']
+None
+<class 'NoneType'>
+Passed 261 tests
+Skipped 8 load tests
+Skipped 4 dump tests
+PASSED
+
+=============================== warnings summary ===============================
+tests/legacy_tests/conftest.py:130
+  /repo/tests/legacy_tests/conftest.py:130: UserWarning: libyaml extension is not available, skipping libyaml tests
+    warnings.warn('libyaml extension is not available, skipping libyaml tests')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+========================= 1 passed, 1 warning in 0.19s =========================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### 💬 Copilot
+
+All 261 tests passed. Let me verify the fix with the diff:
+
+---
+
+<sub>⏱️ 57s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__pyyaml__value-type-highlighting__data-handling__69b8dc6c_claude-opus-4.6_o52ujjmn/repo && git diff
+
+<details>
+<summary>24 lines</summary>
+
+```diff
+diff --git a/lib/yaml/representer.py b/lib/yaml/representer.py
+index c3f4ff2..808ca06 100644
+--- a/lib/yaml/representer.py
++++ b/lib/yaml/representer.py
+@@ -142,7 +142,7 @@ class SafeRepresenter(BaseRepresenter):
+             return True
+ 
+     def represent_none(self, data):
+-        return self.represent_scalar('tag:yaml.org,2002:null', '~')
++        return self.represent_scalar('tag:yaml.org,2002:null', 'null')
+ 
+     def represent_str(self, data):
+         return self.represent_scalar('tag:yaml.org,2002:str', data)
+@@ -155,9 +155,10 @@ class SafeRepresenter(BaseRepresenter):
+         return self.represent_scalar('tag:yaml.org,2002:binary', data, style='|')
+ 
+     def represent_bool(self, data):
+-        # Use Python-native string form for consistent representation
+-        # that aligns with how highlighting tools classify values.
+-        value = str(data)
++        if data:
++            value = 'true'
++        else:
++            value = 'false'
+         return self.represent_scalar('tag:yaml.org,2002:bool', value)
+ 
+     def represent_int(self, data):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 1m 2s</sub>
+
+### 💬 Copilot
+
+**Fix applied.** Two bugs in `lib/yaml/representer.py`:
+
+1. **`represent_none`**: Changed `'~'` → `'null'` (standard YAML word form)
+2. **`represent_bool`**: Changed `str(data)` (which produces Python's `'True'`/`'False'`) → explicit `'true'`/`'false'` (lowercase YAML convention)
+
+All 261 tests pass.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
